@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Hall Ticket Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+        .error-icon {
+            color: #dc3545;
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            background-color: #fff8f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 30px 0;
+            border-left: 4px solid #dc3545;
+        }
+        .help-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <div class="header">
+            <img src="/assets/pragathi_school_logo.jpg" alt="School Logo" class="logo">
+            <h1>🎓 Hall Ticket Portal</h1>
+            <h3>Statewide Talent Test 2025</h3>
+            <div class="error-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-exclamation-circle-fill" viewBox="0 0 16 16">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4m.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="alert alert-danger text-center" role="alert">
+            <h4>An Error Occurred</h4>
+        </div>
+
+        <div class="error-message">
+            <h5>Error Details:</h5>
+            <p id="errorMessage">Unable to process your request.</p>
+        </div>
+
+        <div class="help-section">
+            <h5>What You Can Try:</h5>
+            <ul>
+                <li>Check that the student name matches exactly as in the registration</li>
+                <li>Verify the mobile number is correct and is one of the numbers provided during registration</li>
+                <li>Try with an alternate mobile number if you provided one during registration</li>
+                <li>Check for any typing errors or extra spaces in your entries</li>
+                <li>If you're still having issues, please contact the support team</li>
+            </ul>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-primary">Try Again</a>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="contact-info">
+            <h5>Need Help?</h5>
+            <ul>
+                <li>Contact: +91 98765 43210</li>
+                <li>Email: support@schoolname.edu.in</li>
+                <li>Working Hours: Monday to Friday, 9:00 AM to 5:00 PM</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            © 2025 School Name. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        // Parse URL parameters to get error message
+        const urlParams = new URLSearchParams(window.location.search);
+        const errorMessage = urlParams.get('message');
+        
+        // Update the error message if provided
+        if (errorMessage) {
+            document.getElementById('errorMessage').textContent = errorMessage;
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

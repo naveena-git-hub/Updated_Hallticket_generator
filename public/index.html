@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hall Ticket Download Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+        .form-container {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .spinner-border {
+            display: none;
+            margin-left: 10px;
+        }
+        #errorMessage {
+            display: none;
+            color: #dc3545;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <div class="header">
+            <img src="/assets/pragathi_school_logo.jpg" alt="School Logo" class="logo">
+            <h1>🎓 Hall Ticket Download Portal</h1>
+            <h3>Statewide Talent Test 2025</h3>
+            <p class="lead">Enter your name and mobile number to download your hall ticket</p>
+        </div>
+
+        <div class="form-container">
+            <form id="studentForm" action="/api/verify-student" method="POST">
+                <div class="mb-3">
+                    <label for="studentName" class="form-label">Student Name</label>
+                    <input type="text" class="form-control" id="studentName" name="studentName" 
+                           placeholder="Enter your full name as per registration" required>
+                    <div class="form-text">Enter your name exactly as you registered</div>
+                </div>
+                <div class="mb-3">
+                    <label for="mobileNumber" class="form-label">Mobile Number</label>
+                    <input type="text" class="form-control" id="mobileNumber" name="mobileNumber" 
+                           placeholder="Enter 10-digit mobile number" required>
+                    <div class="form-text">Enter either primary or alternate mobile number provided during registration</div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    Verify & Get Hall Ticket
+                    <span class="spinner-border spinner-border-sm" id="spinner" role="status" aria-hidden="true"></span>
+                </button>
+                <div id="errorMessage" class="alert alert-danger mt-3"></div>
+            </form>
+        </div>
+
+        <div class="accordion" id="instructionsAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                            data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                        Instructions for downloading hall ticket
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" 
+                     data-bs-parent="#instructionsAccordion">
+                    <div class="accordion-body">
+                        <ol>
+                            <li>Enter your full name as registered in the first field</li>
+                            <li>Enter your 10-digit mobile number (either primary or alternate) in the second field</li>
+                            <li>Click on 'Verify & Get Hall Ticket' button</li>
+                            <li>If your details are found in our database, you will be directed to download your hall ticket</li>
+                            <li>Print the hall ticket and bring it to the exam center on the day of examination</li>
+                        </ol>
+                        <p><strong>Note:</strong> Enter your mobile number without spaces or special characters. For example: "9876543210"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="contact-info">
+            <h5>For assistance:</h5>
+            <ul>
+                <li>Contact: +91 98765 43210</li>
+                <li>Email: support@schoolname.edu.in</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            © 2025 School Name. All rights reserved.
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show spinner
+            document.getElementById('spinner').style.display = 'inline-block';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Client-side validation
+            const studentName = document.getElementById('studentName').value.trim();
+            const mobileNumber = document.getElementById('mobileNumber').value.replace(/\D/g, '');
+            
+            if (studentName === '') {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'Please enter your full name';
+                document.getElementById('spinner').style.display = 'none';
+                return;
+            }
+            
+            if (mobileNumber.length !== 10) {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'Please enter a valid 10-digit mobile number';
+                document.getElementById('spinner').style.display = 'none';
+                return;
+            }
+            
+            // Form is valid, submit via AJAX
+            fetch('/api/verify-student', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    studentName: studentName,
+                    mobileNumber: mobileNumber
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(data => {
+                        throw new Error(data.error || 'An error occurred while verifying student details');
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Redirect to success page with data
+                window.location.href = `/success?name=${encodeURIComponent(data.studentName)}&ticket=${encodeURIComponent(data.hallTicketId)}&pdf=${encodeURIComponent(data.pdfPath)}&center=${encodeURIComponent(data.examCenter)}`;
+            })
+            .catch(error => {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorMessage').textContent = error.message;
+                document.getElementById('spinner').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

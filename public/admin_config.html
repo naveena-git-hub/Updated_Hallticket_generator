@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Configuration - Hall Ticket Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+        .admin-badge {
+            background-color: #dc3545;
+            color: white;
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .system-info {
+            font-family: monospace;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        .spinner-border {
+            display: none;
+            margin-left: 10px;
+        }
+        #alertBox {
+            display: none;
+            margin-top: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <div class="header">
+            <img src="/assets/pragathi_school_logo.jpg" alt="School Logo" class="logo">
+            <div class="admin-badge">Admin Access</div>
+            <h1>🔧 Configuration Panel</h1>
+            <h3>Hall Ticket Portal - Statewide Talent Test 2025</h3>
+        </div>
+
+        <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="excel-tab" data-bs-toggle="tab" data-bs-target="#excel-config" 
+                        type="button" role="tab" aria-controls="excel-config" aria-selected="true">
+                    Excel Configuration
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="system-tab" data-bs-toggle="tab" data-bs-target="#system-tools" 
+                        type="button" role="tab" aria-controls="system-tools" aria-selected="false">
+                    System Tools
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="adminTabContent">
+            <!-- Excel Configuration Tab -->
+            <div class="tab-pane fade show active" id="excel-config" role="tabpanel" aria-labelledby="excel-tab">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Excel Directory Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            Configure the directory where Excel files containing student data are stored. 
+                            These Excel files will be automatically converted to CSV format for processing.
+                        </p>
+                        
+                        <div class="section">
+                            <h5>Current Configuration:</h5>
+                            <div class="system-info" id="currentConfig">
+                                Loading...
+                            </div>
+                        </div>
+                        
+                        <h5>Update Excel Directory Path:</h5>
+                        <form id="excelDirForm">
+                            <div class="mb-3">
+                                <label for="excelPath" class="form-label">Excel Directory Path</label>
+                                <input type="text" class="form-control" id="excelPath" 
+                                       placeholder="Enter absolute path (e.g., /home/user/excel_files)" required>
+                                <div class="form-text">Enter the full absolute path to the directory containing Excel files</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                Update Directory
+                                <span class="spinner-border spinner-border-sm" id="spinner" role="status" aria-hidden="true"></span>
+                            </button>
+                        </form>
+                        
+                        <div id="alertBox" class="alert" role="alert"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Tools Tab -->
+            <div class="tab-pane fade" id="system-tools" role="tabpanel" aria-labelledby="system-tab">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">System Tools</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Convert Excel Files</h5>
+                                        <p class="card-text">Manually trigger conversion of Excel files to CSV format.</p>
+                                        <button id="convertExcelBtn" class="btn btn-outline-primary">
+                                            Convert Excel Files
+                                            <span class="spinner-border spinner-border-sm" id="convertSpinner" role="status" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Generate All Hall Tickets</h5>
+                                        <p class="card-text">Generate hall tickets for all students in the database (admin only).</p>
+                                        <button id="generateAllBtn" class="btn btn-outline-warning">
+                                            Generate All Hall Tickets
+                                            <span class="spinner-border spinner-border-sm" id="generateSpinner" role="status" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <div id="toolsAlertBox" class="alert" role="alert" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <a href="/" class="btn btn-outline-secondary">Back to Portal Home</a>
+        </div>
+
+        <div class="footer">
+            © 2025 School Name. All rights reserved.<br>
+            <small>Admin Portal - Access Restricted</small>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fetch current Excel directory configuration
+        function fetchCurrentConfig() {
+            fetch('/api/config/excel-dir')
+                .then(response => response.json())
+                .then(data => {
+                    const configElement = document.getElementById('currentConfig');
+                    configElement.innerHTML = `
+                        <div><strong>Current Excel Directory:</strong> ${data.excelDir}</div>
+                        <div><strong>Default Directory:</strong> ${data.default}</div>
+                        <div><strong>Using Default:</strong> ${data.isDefault ? 'Yes' : 'No'}</div>
+                    `;
+                })
+                .catch(error => {
+                    document.getElementById('currentConfig').textContent = 'Error fetching configuration: ' + error.message;
+                });
+        }
+
+        // Update Excel directory path
+        document.getElementById('excelDirForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show spinner
+            document.getElementById('spinner').style.display = 'inline-block';
+            
+            // Get form data
+            const excelPath = document.getElementById('excelPath').value;
+            
+            // Send request to update path
+            fetch('/api/config/excel-dir', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ excelPath })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Hide spinner
+                document.getElementById('spinner').style.display = 'none';
+                
+                // Show success message
+                const alertBox = document.getElementById('alertBox');
+                alertBox.style.display = 'block';
+                
+                if (data.success) {
+                    alertBox.className = 'alert alert-success';
+                    alertBox.textContent = 'Excel directory updated successfully!';
+                    // Refresh configuration display
+                    fetchCurrentConfig();
+                } else {
+                    alertBox.className = 'alert alert-danger';
+                    alertBox.textContent = data.error || 'An error occurred while updating the Excel directory.';
+                }
+            })
+            .catch(error => {
+                // Hide spinner
+                document.getElementById('spinner').style.display = 'none';
+                
+                // Show error message
+                const alertBox = document.getElementById('alertBox');
+                alertBox.style.display = 'block';
+                alertBox.className = 'alert alert-danger';
+                alertBox.textContent = 'Error: ' + error.message;
+            });
+        });
+
+        // Convert Excel Files button
+        document.getElementById('convertExcelBtn').addEventListener('click', function() {
+            // Show spinner
+            document.getElementById('convertSpinner').style.display = 'inline-block';
+            
+            // Send request to convert Excel files
+            fetch('/admin/convert-excel')
+                .then(response => response.text())
+                .then(data => {
+                    // Hide spinner
+                    document.getElementById('convertSpinner').style.display = 'none';
+                    
+                    // Show message
+                    const alertBox = document.getElementById('toolsAlertBox');
+                    alertBox.style.display = 'block';
+                    alertBox.className = 'alert alert-success';
+                    alertBox.textContent = data;
+                })
+                .catch(error => {
+                    // Hide spinner
+                    document.getElementById('convertSpinner').style.display = 'none';
+                    
+                    // Show error message
+                    const alertBox = document.getElementById('toolsAlertBox');
+                    alertBox.style.display = 'block';
+                    alertBox.className = 'alert alert-danger';
+                    alertBox.textContent = 'Error: ' + error.message;
+                });
+        });
+
+        // Generate All Hall Tickets button
+        document.getElementById('generateAllBtn').addEventListener('click', function() {
+            // Show spinner
+            document.getElementById('generateSpinner').style.display = 'inline-block';
+            
+            // Send request to generate all hall tickets
+            fetch('/admin/generate-all')
+                .then(response => response.text())
+                .then(data => {
+                    // Hide spinner
+                    document.getElementById('generateSpinner').style.display = 'none';
+                    
+                    // Show message
+                    const alertBox = document.getElementById('toolsAlertBox');
+                    alertBox.style.display = 'block';
+                    alertBox.className = 'alert alert-info';
+                    alertBox.textContent = data;
+                })
+                .catch(error => {
+                    // Hide spinner
+                    document.getElementById('generateSpinner').style.display = 'none';
+                    
+                    // Show error message
+                    const alertBox = document.getElementById('toolsAlertBox');
+                    alertBox.style.display = 'block';
+                    alertBox.className = 'alert alert-danger';
+                    alertBox.textContent = 'Error: ' + error.message;
+                });
+        });
+
+        // Load current configuration when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchCurrentConfig();
+        });
+    </script>
+</body>
+</html>
